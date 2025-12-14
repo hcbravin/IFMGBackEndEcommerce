@@ -1,0 +1,32 @@
+<h1>{{titulo_pagina}}</h1>
+
+{{#each pedidos}}
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">
+        Pedido #{{id}} — {{status}}
+      </h5>
+
+      <p>
+        <strong>Cliente:</strong> {{Usuario.nome}} ({{Usuario.email}})
+      </p>
+
+      <ul>
+        {{#each ItemPedidos}}
+          <li>
+            Produto ID: {{produto_id}} |
+            Quantidade: {{quantidade}} |
+            Preço unitário: R$ {{preco_unitario}}
+          </li>
+        {{/each}}
+      </ul>
+
+      <a href="/vendas/pedido/status/{{id}}/CONCLUIDO" class="btn btn-sm btn-success">
+        Concluir
+      </a>
+      <a href="/vendas/pedido/status/{{id}}/CANCELADO" class="btn btn-sm btn-danger ms-2">
+        Cancelar
+      </a>
+    </div>
+  </div>
+{{/each}}

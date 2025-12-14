@@ -1,0 +1,30 @@
+<h1>{{titulo_pagina}}</h1>
+
+<p>Total de produtos: {{produtos_qt}}</p>
+
+<form method="POST" action="/">
+  <div class="input-group mb-3">
+    <input type="text" name="termo" class="form-control" placeholder="Pesquisar produto"
+           value="{{pesquisa}}">
+    <button class="btn btn-primary" type="submit">Pesquisar</button>
+  </div>
+</form>
+
+<div class="row">
+  {{#each produtos}}
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{nome}}</h5>
+          <p class="card-text">
+            Preço: R$ {{preco}} <br>
+            Estoque: {{estoque}}
+          </p>
+          <a href="/vendas/produto/{{_id}}" class="btn btn-sm btn-outline-primary">
+            Ver detalhes
+          </a>
+        </div>
+      </div>
+    </div>
+  {{/each}}
+</div>

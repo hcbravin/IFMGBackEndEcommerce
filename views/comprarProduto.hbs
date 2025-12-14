@@ -1,0 +1,16 @@
+<h1>Comprar {{produto.nome}}</h1>
+
+<p>
+  <strong>Preço:</strong> R$ {{produto.preco}} <br>
+  <strong>Estoque disponível:</strong> {{produto.estoque}}
+</p>
+
+<form method="POST" action="/vendas/comprar/{{produto._id}}">
+  <div class="mb-3">
+    <label class="form-label">Quantidade</label>
+    <input type="number" name="quantidade" min="1" max="{{produto.estoque}}" class="form-control w-25" required>
+  </div>
+
+  <button class="btn btn-success">Confirmar Compra</button>
+  <a href="/vendas/produto/{{produto._id}}" class="btn btn-secondary ms-2">Cancelar</a>
+</form>

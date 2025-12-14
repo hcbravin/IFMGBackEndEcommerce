@@ -1,0 +1,42 @@
+<h1>{{titulo_pagina}}</h1>
+
+<hr>
+
+<h4>Total de produtos</h4>
+<p>{{total_produtos}}</p>
+
+<hr>
+
+<h4>Produtos com estoque baixo</h4>
+<ul>
+  {{#each estoque_baixo}}
+    <li>{{nome}} — Estoque: {{estoque}}</li>
+  {{/each}}
+</ul>
+
+<hr>
+
+<h4>Produtos com preço acima de R$ 1000</h4>
+<ul>
+  {{#each produtos_caros}}
+    <li>{{nome}} — R$ {{preco}}</li>
+  {{/each}}
+</ul>
+
+<hr>
+
+<h4>Pesquisar produto</h4>
+
+<form method="GET" action="/vendas/dashboard">
+  <div class="input-group mb-3">
+    <input type="text" name="termo" class="form-control" placeholder="Nome do produto"
+           value="{{termo}}">
+    <button class="btn btn-primary">Pesquisar</button>
+  </div>
+</form>
+
+<ul>
+  {{#each resultado_pesquisa}}
+    <li>{{nome}} — R$ {{preco}}</li>
+  {{/each}}
+</ul>

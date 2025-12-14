@@ -1,0 +1,27 @@
+<h1>{{produto.nome}}</h1>
+
+<div class="rounded border p-2 mb-1">
+    <strong>Preço:</strong> <span class="badge text-bg-success">R$ {{produto.preco}}</span>
+    <strong class="ms-3">Estoque:</strong> <span class="badge text-bg-warning">{{produto.estoque}}</span>
+</div>
+
+<div class="alert alert-secondary">
+    <h4>Detalhes</h4>
+
+    <ul>
+        {{#each produto.detalhes}}
+        <li>
+            <strong>{{@key}}:</strong> {{this}}
+        </li>
+        {{/each}}
+    </ul>
+</div>
+<div class="text-end">
+    <a href="/vendas/comprar/{{produto._id}}" class="btn btn-success">
+        Comprar
+    </a>
+
+    <a href="/" class="btn btn-secondary ms-2">
+        Voltar
+    </a>
+</div>

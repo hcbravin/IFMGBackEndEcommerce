@@ -1,0 +1,46 @@
+<h1>{{titulo_pagina}}</h1>
+
+<table class="table table-bordered table-hover">
+  <thead>
+    <tr>
+      <th>Data do Pedido</th>
+      <th>Usuário</th>
+      <th>Última Atualização</th>
+      <th>Valor Total (R$)</th>
+      <th>Produtos Distintos</th>
+      <th>Status</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each pedidos}}
+      <tr>
+        <td>{{data_pedido}}</td>
+        <td>{{usuario}}</td>
+        <td>{{ultima_atualizacao}}</td>
+        <td>{{valor_total}}</td>
+        <td>{{produtos_distintos}}</td>
+        <td>{{status}}</td>
+        <td>
+          <a href="/vendas/pedido/status/{{id}}/CONCLUIDO"
+             class="btn btn-success btn-sm mb-1">
+            Concluir
+          </a>
+
+          <a href="/vendas/pedido/status/{{id}}/CANCELADO"
+             class="btn btn-danger btn-sm mb-1">
+            Cancelar
+          </a>
+
+          <a href="/vendas/pedido/status/{{id}}/SUSPENSO"
+             class="btn btn-warning btn-sm">
+            Suspender
+          </a>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary mt-3">Voltar</a>
